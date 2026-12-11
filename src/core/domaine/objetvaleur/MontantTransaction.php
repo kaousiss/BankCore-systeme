@@ -1,0 +1,14 @@
+<?php
+    class MontantTransaction{
+        private int $montant;
+
+        public function __construct(int $montant)
+        {
+            $this->montant = $montant;
+        }
+
+        public function verifieMontant(): bool{
+            if($this->montant >= 0 && $this->montant <= 5_000_000) return true;
+            return false;
+        }
+    }
