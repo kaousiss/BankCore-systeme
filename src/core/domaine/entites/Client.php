@@ -6,6 +6,7 @@
         private int $id;
         private string $nom;
         private EmailClient $email;
+        private DateNaissanceClient $dateNaissance;
         private TelClient $telephone;
         private string $adresse;
         private ?StatutClient $statut;
@@ -13,7 +14,8 @@
 
         public function __construct(
             String $nom, 
-            EmailClient $email, 
+            EmailClient $email,
+            DateNaissanceClient $dateNaissance,
             TelClient $telephone, 
             string $adresse, 
             ?StatutClient $statut = new StatutClient('ACTIF')
@@ -21,6 +23,7 @@
         {
             $this->nom = $nom;
             $this->email = $email;
+            $this->dateNaissance = $dateNaissance;
             $this->telephone = $telephone;
             $this->adresse = $adresse;
             $this->statut = $statut;
@@ -46,6 +49,10 @@
         {
             return $this->email;
         }
+        public function getDateNaissance() : DateNaissanceClient
+        {
+            return $this->dateNaissance;
+        }
         public function getTelephone() : TelClient
         {
             return $this->telephone;
@@ -69,6 +76,9 @@
         public function setEmail(EmailClient $email)
         {
             $this->email = $email;
+        }
+        public function setDateNaissance(DateNaissanceClient $dateNaissance){
+            $this->dateNaissance = $dateNaissance;
         }
         public function setTelephone(TelClient $telephone)
         {

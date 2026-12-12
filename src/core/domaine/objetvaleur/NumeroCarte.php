@@ -1,4 +1,4 @@
-<?
+<?php
     class NumeroCarte{
         private string $numero;
         public function __construct(string $numero)

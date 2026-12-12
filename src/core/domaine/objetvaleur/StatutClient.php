@@ -10,7 +10,7 @@
         }
 
         public function VerifieStatut():bool{
-            if(strcmp($this->statut, self::ACTIF)==0 || strcmp($this->statut, self::SUSPENDU)) return true;
+            if(strcmp($this->statut, self::ACTIF)==0 || strcmp($this->statut, self::SUSPENDU) == 0) return true;
             return false;
         }
 

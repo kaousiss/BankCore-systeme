@@ -7,7 +7,9 @@
             $this->date = $date;
         }
         public function estValide():bool {
-            if($this->date->diff(new DateTime())->y <= 2) return true;
+            $dateAujourdhui = new DateTime();
+            $dateMax = (clone $dateAujourdhui->modify('+2 years'));
+            if($this->date > $dateMax) return true;
             return false;
         }
         public function getDate() : DateTime
