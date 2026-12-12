@@ -11,5 +11,12 @@
             if(filter_var($this->email, FILTER_VALIDATE_EMAIL)) return true;
             return false;
         }
+        public function getEmail() : string
+        {
+            return $this->email;
+        }
+        public function setEmail(string $email){
+            $this->email = $email;
+        }
     }
     

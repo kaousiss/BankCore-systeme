@@ -6,5 +6,12 @@
             if(!preg_match("/^\d{8,10}$/", $this->telephone)) return false;
             return true;
         }
-        
+        public function getTelephone() : string
+        {
+            return $this->telephone;
+        }
+        public function setTelephone(string $telephone)
+        {
+            $this->telephone = $telephone;
+        }
     }

@@ -12,4 +12,8 @@
             if(preg_match($pattern, $this->numero)) return true;
             return false;
         }
+        public function getNumero() : string
+        {
+            return $this->numero;
+        }
     }

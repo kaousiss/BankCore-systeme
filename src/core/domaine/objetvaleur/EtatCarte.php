@@ -1,7 +1,7 @@
 <?php
     class EtatCarte{
-        public const ACTIF = 'ACTIF';
-        public const INACTIF = 'INACTIF';
+        public const ACTIF = 'ACTIVE';
+        public const INACTIF = 'INACTIVE';
         public const EXPIREE = 'EXPIREE';
         private string $etat;
         public function __construct(string $etat)

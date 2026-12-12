@@ -11,4 +11,11 @@
             if($this->montant >= 0 && $this->montant <= 5_000_000) return true;
             return false;
         }
+        public function getMontant() : int
+        {
+            return $this->montant;
+        }
+        public function setMontant(int $montant){
+            $this->montant = $montant;
+        }
     }

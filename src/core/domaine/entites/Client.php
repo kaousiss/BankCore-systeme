@@ -9,6 +9,7 @@
         private TelClient $telephone;
         private string $adresse;
         private ?StatutClient $statut;
+        private NombreCompte $nbCompte;
 
         public function __construct(
             String $nom, 
@@ -23,19 +24,80 @@
             $this->telephone = $telephone;
             $this->adresse = $adresse;
             $this->statut = $statut;
+            $this->nbCompte = new NombreCompte(0);
         }
-
+/**
+     * *
+     *Zone des getters
+     * *
+     *Zone des setters
+     * *
+     *Zone des methodes 
+ */
+        public function getId() : int
+        {
+            return $this->id;
+        }
+        public function getNom() : string
+        {
+            return $this->nom;
+        }
+        public function getEmail() : EmailClient
+        {
+            return $this->email;
+        }
+        public function getTelephone() : TelClient
+        {
+            return $this->telephone;
+        }
+        public function getAdresse() : string
+        {
+            return $this->adresse;
+        }
+        public function getStatut() : StatutClient
+        {
+            return $this->statut;
+        }
+        public function getNbCompte(): NombreCompte
+        {
+            return $this->nbCompte;
+        }
+        public function setNom(string $nom)
+        {
+            $this->nom = $nom;
+        }
+        public function setEmail(EmailClient $email)
+        {
+            $this->email = $email;
+        }
+        public function setTelephone(TelClient $telephone)
+        {
+            $this->telephone = $telephone;
+        }
+        public function setAdresse(string $adresse)
+        {
+            $this->adresse = $adresse;
+        }
+        public function setNbCompte(NombreCompte $nbCompte){
+            $this->nbCompte = $nbCompte;
+        }
         public function estActif(): bool{
             if(strcmp($this->statut->getStatut(),$this->statut::ACTIF)== 0) return true;
             return false;
         }
 
-        public function suspendreClient(){
+        public function suspendre(){
             $this->statut->setStatut($this->statut::SUSPENDU);
         }
 
-        public function activerClient(){
+        public function activer(){
             $this->statut->setStatut($this->statut::ACTIF);
+        }
+
+        public function peutAvoirCompte(): bool
+        {
+            if(self::estActif() && $this->nbCompte < 5) return true;
+            return false;
         }
     }
     

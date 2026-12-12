@@ -1,8 +1,8 @@
 <?php
     class Cvv{
-        private int $numcvv;
+        private string $numcvv;
         public function __construct(
-            int $numccv
+            string $numccv
         )
         {
             $this->numcvv = $numccv;
@@ -13,5 +13,9 @@
             $pattern = '/^[0-9]{3}$/';
             if(preg_match($pattern, $this->numcvv)) return true;
             return false;
+        }
+        public function getCvv() : string
+        {
+            return $this->numcvv;
         }
     }

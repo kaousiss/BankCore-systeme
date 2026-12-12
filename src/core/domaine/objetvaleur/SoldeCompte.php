@@ -11,7 +11,7 @@
         }
         public function setSolde(int $solde)
         {
-            $this->solde += $solde;
+            $this->solde = $solde;
         }
         public function estValide(): bool
         {
