@@ -15,7 +15,7 @@
         }
         public function estValide(): bool
         {
-            if($this->solde>= 0) return true;
+            if($this->solde >= 0) return true;
             return false;
         }
 

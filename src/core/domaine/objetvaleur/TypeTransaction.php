@@ -2,10 +2,10 @@
     class TypeTransaction{
         public const DEPOT = 'DEPOT';
         public const RETRAIT = 'RETRAIT';
-        public string $type;
+        private string $type;
         public function __construct(string $type)
         {
-            $this->type = $type;
+            $this->type = strtoupper(trim($type));
         }
 
         public function estValide(): bool
@@ -19,6 +19,6 @@
             return $this->type;
         }
         public function setType(string $type){
-            $this->type = $type;
+            $this->type = strtoupper(trim($type));
         }
     }

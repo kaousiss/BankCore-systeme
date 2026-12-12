@@ -7,7 +7,7 @@
             $this->email = $email;
         }
 
-        public function VerifierEmail(): bool{
+        public function verifierEmail(): bool{
             if(filter_var($this->email, FILTER_VALIDATE_EMAIL)) return true;
             return false;
         }

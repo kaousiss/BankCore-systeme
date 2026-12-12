@@ -1,12 +1,13 @@
 <?php
     class EligibiteService{
         public function peutAvoirCompte(
-            Client $client,){
+            Client $client): void{
+                $idAffichage = $client->getId() ?? 'non attribué';
                 if(!$client->estActif())
                     throw new DomaineException("Le client : ".$client->getNom().
-                " N°".$client->getId()." est inactif.");
+                " N°".$idAffichage." est inactif.");
                 if(!$client->peutAvoirCompte())
                     throw new DomaineException("Le client : ".$client->getNom().
-                " N°".$client->getId()." a atteint sa limite de création de compte");
-            }
+                " N°".$idAffichage." a atteint sa limite de création de compte");
+        }
     }

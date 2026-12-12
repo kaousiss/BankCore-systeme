@@ -6,7 +6,7 @@
         {
             $this->telephone = $telephone;
         }
-        public function verifierTelephone(){
+        public function verifierTelephone(): bool{
             if(!preg_match("/^\d{8,10}$/", $this->telephone)) return false;
             return true;
         }

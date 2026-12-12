@@ -3,7 +3,7 @@
     //include '../ValeurObjet';
     class Client
     {
-        private int $id;
+        private ?int $id;
         private string $nom;
         private EmailClient $email;
         private DateNaissanceClient $dateNaissance;
@@ -13,14 +13,16 @@
         private NombreCompte $nbCompte;
 
         public function __construct(
-            String $nom, 
+            string $nom, 
             EmailClient $email,
             DateNaissanceClient $dateNaissance,
             TelClient $telephone, 
             string $adresse, 
-            ?StatutClient $statut = new StatutClient('ACTIF')
+            ?StatutClient $statut = new StatutClient('ACTIF'),
+            ?int $id = null
             )
         {
+            $this->id = $id;
             $this->nom = $nom;
             $this->email = $email;
             $this->dateNaissance = $dateNaissance;
@@ -37,7 +39,7 @@
      * *
      *Zone des methodes 
  */
-        public function getId() : int
+        public function getId() : ?int
         {
             return $this->id;
         }
@@ -61,7 +63,7 @@
         {
             return $this->adresse;
         }
-        public function getStatut() : StatutClient
+        public function getStatut() : ?StatutClient
         {
             return $this->statut;
         }
@@ -106,8 +108,25 @@
 
         public function peutAvoirCompte(): bool
         {
-            if(self::estActif() && $this->nbCompte < 5) return true;
+            if($this->estActif() && $this->nbCompte->getNbCompte() < 5) return true;
             return false;
+        }
+
+        public function __toString(): string
+        {
+            $id = $this->id ?? 'Non défini';
+            $statut = $this->statut ? $this->statut->getStatut() : 'Non défini';
+            return sprintf(
+                "Client [ID: %s, Nom: %s, Email: %s, Date de naissance: %s, Téléphone: %s, Adresse: %s, Statut: %s, Nb comptes: %d]",
+                $id,
+                $this->nom,
+                $this->email->getEmail(),
+                $this->dateNaissance->getDateNaissance()->format('Y-m-d'),
+                $this->telephone->getTelephone(),
+                $this->adresse,
+                $statut,
+                $this->nbCompte->getNbCompte()
+            );
         }
     }
     

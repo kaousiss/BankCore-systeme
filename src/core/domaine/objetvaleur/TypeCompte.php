@@ -20,6 +20,6 @@
             return $this->type;
         }
         public function setType(string $type){
-            $this->type = $type;
+            $this->type = strtoupper(trim($type));
         }
     }

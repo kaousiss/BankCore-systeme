@@ -2,10 +2,10 @@
     class Cvv{
         private string $numcvv;
         public function __construct(
-            string $numccv
+            string $numcvv
         )
         {
-            $this->numcvv = $numccv;
+            $this->numcvv = $numcvv;
         }
 
         public function estValide() : bool

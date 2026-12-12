@@ -7,14 +7,14 @@
         }
         public function estValide() : bool
         {
-            if($this->nbCompte > 0 && $this->nbCompte < 5) return true;
+            if($this->nbCompte >= 0 && $this->nbCompte <= 5) return true;
             return false;
         }
-        function getNbCompte() : int
+        public function getNbCompte() : int
         {
             return $this->nbCompte;
         }
-        function setNbCompte(int $nbCompte)
+        public function setNbCompte(int $nbCompte)
         {
             $this->nbCompte = $nbCompte;
         }

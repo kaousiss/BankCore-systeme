@@ -9,17 +9,17 @@
             $this->statut = strtoupper(trim($statut));
         }
 
-        public function VerifieStatut():bool{
+        public function verifieStatut():bool{
             if(strcmp($this->statut, self::ACTIF)==0 || strcmp($this->statut, self::SUSPENDU) == 0) return true;
             return false;
         }
 
-        public function getStatut() : String
+        public function getStatut() : string
         {
             return $this->statut;
         }
 
         public function setStatut(string $statut){
-            $this->statut = trim($statut);
+            $this->statut = strtoupper(trim($statut));
         }
     }

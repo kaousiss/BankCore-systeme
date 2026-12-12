@@ -9,7 +9,7 @@
 
         public function estValide():bool
         {
-            $pattern = '/^CMPT-[0-9]{4}-[0-9]+$/';
+            $pattern = '/^CMPT-[0-9]{4}-[0-9a-fA-F]+$/';
             if(preg_match($pattern, $this->numero)) return true;
             return false;
         }

@@ -7,8 +7,8 @@
             $this->dateNaissance = $dateNaissance;
         }
         public function estMajeur() :bool{
-            if((new DateTime())->diff($this->dateNaissance)->y >= 18) return true;
-            return false;
+            $diff = $this->dateNaissance->diff(new DateTime());
+            return $diff->invert === 0 && $diff->y >= 18;
         }
         public function getDateNaissance() : DateTime
         {

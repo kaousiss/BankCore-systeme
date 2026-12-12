@@ -8,7 +8,7 @@
         }
 
         public function verifieMontant(): bool{
-            if($this->montant >= 0 && $this->montant <= 5_000_000) return true;
+            if($this->montant >= 5_000 && $this->montant <= 5_000_000) return true;
             return false;
         }
         public function getMontant() : int

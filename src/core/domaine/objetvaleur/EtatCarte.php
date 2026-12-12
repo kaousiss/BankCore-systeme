@@ -16,11 +16,11 @@
                 return true;
             return false;
         }
-        public function getETat(): string
+        public function getEtat(): string
         {
             return $this->etat;
         }
         public function setEtat(string $etat){
-            $this->etat = $etat;
+            $this->etat = strtoupper(trim($etat));
         }
     }
