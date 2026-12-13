@@ -43,5 +43,14 @@ _src/
     |               |__BanqueUseCase.php
     |        
     |__infrastructure/
+    |       |__bdd/            (schema.sql, ConnexionPDO, ORM)
+    |       |__repository/     (dépôts PDO, Unit of Work)
+    |       |__lectures/       (LecturesBancaires)
+    |       |__composition/    (Composition)
+    |
     |__presentation/
+            |__BanqueControleur.php, Vue.php, Authentification.php, acces.php
+            |__vues/           (pages)
+            |__adaptateurs/    (CasUsageApplication, BanqueServiceReel, EmetteurCarte)
+            |__contrats/       (BanqueServiceInterface)
 ```
